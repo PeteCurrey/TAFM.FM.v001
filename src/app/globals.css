@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+:root {
+  /* TAFM Brand Surfaces */
+  --tafm-abyss: #070d1f;
+  --tafm-navy: #0b132b;
+  --tafm-charcoal: #1c2541;
+  --tafm-raised: #243052;
+
+  /* Light Editorial Surfaces (from TAFM Brand Board) */
+  --tafm-warm-white: #f5f4f0;
+  --tafm-paper: #ffffff;
+  --tafm-light-border: rgba(11, 19, 43, 0.12);
+  --tafm-light-border-strong: rgba(11, 19, 43, 0.28);
+
+  /* Dark Borders */
+  --tafm-line: rgba(139, 150, 167, 0.16);
+  --tafm-line-strong: rgba(139, 150, 167, 0.34);
+
+  /* Text */
+  --tafm-ivory: #f4f5f7;
+  --tafm-mist: #cbd2de;
+  --tafm-slate: #8b96a7;
+  --tafm-ink: #0b132b;
+  --tafm-ink-muted: #465066;
+
+  /* Accent */
+  --tafm-orange: #ff7a00;
+  --tafm-orange-hover: #ff8c1a;
+  --tafm-orange-soft: rgba(255, 122, 0, 0.18);
+
+  /* Scrim */
+  --av-scrim-rgb: 7, 13, 31;
+  --av-tshadow: 0 1px 2px rgba(7, 13, 31, 0.95), 0 3px 14px rgba(7, 13, 31, 0.78),
+    0 10px 44px rgba(7, 13, 31, 0.82);
+
+  /* Motion */
+  --av-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --av-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --av-dur-fast: 240ms;
+  --av-dur-base: 700ms;
+  --av-dur-slow: 1400ms;
+
+  --header-h: 76px;
+}
+
+@layer base {
+  html {
+    background-color: var(--tafm-navy);
+    color: var(--tafm-ivory);
+    font-family: var(--font-work), system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--tafm-navy);
+    color: var(--tafm-ivory);
+    font-family: var(--font-work), system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Enforce Work Sans 200/300 only — never bold */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  a,
+  li,
+  dt,
+  dd,
+  label,
+  input,
+  textarea,
+  select,
+  button,
+  strong,
+  b,
+  th {
+    font-weight: 300;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tafm-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Typography scale */
+.type-display {
+  font-weight: 200;
+  font-size: clamp(2.85rem, 1.8rem + 4.2vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.type-h2 {
+  font-weight: 300;
+  font-size: clamp(2.1rem, 1.45rem + 2.4vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+}
+
+.type-h3 {
+  font-weight: 300;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.type-lead {
+  font-weight: 300;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.type-kicker {
+  font-weight: 300;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container & Grid */
+.tafm-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+/* Buttons (2px radius, 52px tall) */
+.btn-tafm-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 52px;
+  padding-inline: 1.75rem;
+  border-radius: 2px;
+  background-color: var(--tafm-orange);
+  color: var(--tafm-navy);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  transition: background-color var(--av-dur-fast) var(--av-ease-out),
+    transform var(--av-dur-fast) var(--av-ease-out);
+}
+
+.btn-tafm-primary:hover {
+  background-color: var(--tafm-orange-hover);
+}
+
+.btn-tafm-primary .btn-arrow {
+  transition: transform var(--av-dur-fast) var(--av-ease-out);
+}
+
+.btn-tafm-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn-tafm-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 52px;
+  padding-inline: 1.75rem;
+  border-radius: 2px;
+  border: 1px solid var(--tafm-line-strong);
+  color: var(--tafm-ivory);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  transition: border-color var(--av-dur-fast) var(--av-ease-out),
+    background-color var(--av-dur-fast) var(--av-ease-out);
+}
+
+.btn-tafm-outline-dark:hover {
+  border-color: var(--tafm-orange);
+  background-color: rgba(255, 122, 0, 0.08);
+}
+
+.btn-tafm-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 52px;
+  padding-inline: 1.75rem;
+  border-radius: 2px;
+  border: 1px solid var(--tafm-light-border-strong);
+  color: var(--tafm-ink);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  transition: border-color var(--av-dur-fast) var(--av-ease-out),
+    background-color var(--av-dur-fast) var(--av-ease-out);
+}
+
+.btn-tafm-outline-light:hover {
+  border-color: var(--tafm-orange);
+  background-color: rgba(255, 122, 0, 0.06);
+}
+
+/* Card hover: surface lift + subtle inner top glow (no drop shadows) */
+.tafm-card-hover {
+  position: relative;
+  transition: background-color 320ms var(--av-ease-out),
+    border-color 320ms var(--av-ease-out),
+    transform 380ms var(--av-ease-out),
+    box-shadow 320ms var(--av-ease-out);
+}
+
+.tafm-card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background-color: var(--tafm-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--av-ease-out);
+  pointer-events: none;
+}
+
+.tafm-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 122, 0, 0.42);
+  box-shadow: inset 0 1px 0 0 rgba(255, 122, 0, 0.22);
+}
+
+.tafm-card-hover:hover::before {
+  transform: scaleX(1);
+}
+
+/* Text link with drawing hairline underline */
+.tafm-text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 3px;
+}
+
+.tafm-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--tafm-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--av-ease-out);
+}
+
+.tafm-text-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Hero legibility scrims */
+.hero-base-scrim {
+  background: radial-gradient(
+    ellipse 120% 90% at 62% 45%,
+    rgba(7, 13, 31, 0) 42%,
+    rgba(7, 13, 31, 0.56) 100%
+  );
+}
+
+.hero-column-scrim {
+  background: linear-gradient(
+    96deg,
+    rgba(7, 13, 31, 0.9) 0%,
+    rgba(7, 13, 31, 0.68) 34%,
+    rgba(7, 13, 31, 0.2) 60%,
+    rgba(7, 13, 31, 0.04) 100%
+  );
+}
+
+.hero-text-shadow {
+  text-shadow: var(--av-tshadow);
+}
+
+/* Whisper-level living pulse (4s+ cycle, paused off-screen & hidden tab) */
+@keyframes tafmNodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.25;
+  }
+}
+
+.tafm-pulse-ring {
+  animation: tafmNodePulse 4.6s var(--av-ease-inout) infinite;
+}
+
+@keyframes tafmAmbientDrift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+.tafm-ambient-drift {
+  animation: tafmAmbientDrift 24s ease-in-out infinite alternate;
+}
+
+body.paused *,
+body.paused *::before,
+body.paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes tafmBurgerBar {
+  0%,
+  28% {
+    background-color: #ff7a00;
+    transform: scaleX(1.12);
+  }
+  36%,
+  92% {
+    background-color: #ffffff;
+    transform: scaleX(1);
+  }
+  100% {
+    background-color: #ff7a00;
+    transform: scaleX(1.12);
+  }
+}
+
+.explore-btn:hover .burger-bar-1 {
+  animation: tafmBurgerBar 1.35s ease-in-out infinite 0s;
+}
+
+.explore-btn:hover .burger-bar-2 {
+  animation: tafmBurgerBar 1.35s ease-in-out infinite 0.45s;
+}
+
+.explore-btn:hover .burger-bar-3 {
+  animation: tafmBurgerBar 1.35s ease-in-out infinite 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tafm-pulse-ring,
+  .tafm-ambient-drift,
+  .explore-btn:hover .burger-bar-1,
+  .explore-btn:hover .burger-bar-2,
+  .explore-btn:hover .burger-bar-3 {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
