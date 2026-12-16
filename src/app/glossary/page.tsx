@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: 'FM Glossary',
   description:
     'Plain-English facilities management glossary from TAFM covering PPM, SFG20, EICR, ACOP L8, CAFM, TM44, and TUPE.',
+  alternates: { canonical: '/glossary' },
 };
 
 const TERMS = [

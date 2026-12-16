@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Our Approach',
   description:
     'How TAFM mobilises commercial estates: physical asset surveys, SFG20-aligned 52-week PPM calendars, and digital CAFM compliance records.',
+  alternates: { canonical: '/approach' },
 };
 
 const MOBILISATION_STEPS = [

@@ -4,6 +4,7 @@ import { TAFM_BRAND } from '@/data/tafm-data';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy for Total Assured Facilities Management (TAFM).',
+  alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPage() {

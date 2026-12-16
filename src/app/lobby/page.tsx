@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'The TAFM Lobby',
   description:
     'Briefings, technical insights, and estate governance guidance from Total Assured Facilities Management (TAFM).',
+  alternates: { canonical: '/lobby' },
 };
 
 const BRIEFINGS = [

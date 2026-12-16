@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'TAFM Academy',
   description:
     'Practical operational learning and facilities management fundamentals from TAFM.',
+  alternates: { canonical: '/academy' },
 };
 
 const MODULES = [

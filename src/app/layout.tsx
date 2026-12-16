@@ -61,17 +61,24 @@ export default function RootLayout({
     <html lang="en-GB" className={workSans.variable}>
       <head>
         <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TBTVKQVB"
-        />
-        <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                wait_for_update: 500
+              });
               gtag('js', new Date());
             `,
           }}
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TBTVKQVB"
         />
       </head>
       <body className="min-h-screen bg-[#0B132B] text-[#F4F5F7] antialiased">

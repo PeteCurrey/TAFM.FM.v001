@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Client Portal (TAFM CAFM)',
   description:
     'The TAFM CAFM Portal gives estate teams real-time visibility of asset registers, 52-week PPM calendars, statutory certificates, and reactive job status.',
+  alternates: { canonical: '/client-portal' },
 };
 
 const PORTAL_CAPABILITIES = [

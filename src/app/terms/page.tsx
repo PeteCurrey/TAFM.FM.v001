@@ -4,6 +4,7 @@ import { TAFM_BRAND } from '@/data/tafm-data';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Website terms of service for Total Assured Facilities Management (TAFM).',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {

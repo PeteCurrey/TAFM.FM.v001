@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Suppliers & Partner Network',
   description:
     'Join the TAFM Partner Network: pre-qualified specialist trade contractors, OEMs, and compliance partners delivering across the UK.',
+  alternates: { canonical: '/suppliers' },
 };
 
 export default function SuppliersPage() {

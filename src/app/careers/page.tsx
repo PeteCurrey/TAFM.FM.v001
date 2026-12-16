@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Careers',
   description:
     'Careers at TAFM (Total Assured Facilities Management): engineering, operations coordination, and account management roles across the UK.',
+  alternates: { canonical: '/careers' },
 };
 
 const DISCIPLINES = [

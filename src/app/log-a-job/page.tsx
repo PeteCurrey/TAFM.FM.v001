@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Log a Job',
   description:
     'Log a reactive facilities maintenance fault or urgent engineering attendance request with the TAFM operations desk.',
+  alternates: { canonical: '/log-a-job' },
 };
 
 export default function LogAJobPage() {

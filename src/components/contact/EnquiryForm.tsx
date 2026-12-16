@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { trackGaEvent } from '@/components/analytics/GoogleAnalytics';
 
 interface FormState {
   fullName: string;
@@ -46,6 +47,13 @@ export function EnquiryForm() {
         return;
       }
       setStatus('success');
+      trackGaEvent('enquiry_submit', {
+        scope: form.scope,
+        sites_count: form.sitesCount,
+      });
+      trackGaEvent('proposal_request', {
+        scope: form.scope,
+      });
       setFeedback(
         data.message ||
           'Your proposal request has been logged with the TAFM operations desk.'
