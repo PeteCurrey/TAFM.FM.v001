@@ -4,9 +4,10 @@ import { EnquiryForm } from '@/components/contact/EnquiryForm';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
+  title: 'Contact TAFM',
   description:
     'Request a facilities management proposal, site asset audit, or compliance review from TAFM.',
+  alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {

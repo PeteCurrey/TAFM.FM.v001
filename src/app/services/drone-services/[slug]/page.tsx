@@ -6,6 +6,7 @@ import { DRONE_SERVICES } from '@/data/tafm-services-data';
 import { DRONE_RICH_PROFILES } from '@/data/tafm-service-profiles';
 import { ServiceDetailSections } from '@/components/services/ServiceDetailSections';
 import { TAFM_BRAND } from '@/data/tafm-data';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return Object.keys(DRONE_SERVICES).map((slug) => ({ slug }));
@@ -19,10 +20,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = DRONE_SERVICES[slug];
   if (!item) return { title: 'Drone Service Not Found' };
-  return {
+  return buildPageMetadata({
     title: `${item.title} | TAFM Aerial Inspection`,
     description: `${item.intro} Delivered nationwide by TAFM.`,
-  };
+    path: `/services/drone-services/${slug}`,
+  });
 }
 
 export default async function DroneServiceDetailPage({
@@ -47,11 +49,22 @@ export default async function DroneServiceDetailPage({
     description: item.intro,
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: 'Drone Services', path: '/services/drone-services' },
+    { name: item.title, path: `/services/drone-services/${slug}` },
+  ]);
+
   return (
     <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">

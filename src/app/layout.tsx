@@ -5,8 +5,8 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { TAFM_BRAND } from '@/data/tafm-data';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tafm.co.uk';
+import { SITE_URL } from '@/lib/seo';
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     siteName: 'TAFM: Total Assured Facilities Management',
     title: 'TAFM | Facilities managed. Standards delivered.',
     description: TAFM_BRAND.description,
-    images: [{ url: '/images/tafm-hero-building.jpg', width: 1408, height: 792, alt: 'TAFM commercial headquarters at dusk' }],
+    images: [{ url: '/images/tafm-hero-building-hd.webp', width: 1408, height: 792, alt: 'TAFM commercial headquarters at dusk' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'TAFM | Total Assured Facilities Management',
     description: TAFM_BRAND.description,
-    images: ['/images/tafm-hero-building.jpg'],
+    images: ['/images/tafm-hero-building-hd.webp'],
   },
 };
 
@@ -36,7 +36,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
+  const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: TAFM_BRAND.legalName,
@@ -46,10 +46,34 @@ export default function RootLayout({
     email: TAFM_BRAND.emails.enquiries,
     description: TAFM_BRAND.description,
     areaServed: 'GB',
+    logo: `${SITE_URL}/icon.svg`,
+  };
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: TAFM_BRAND.legalName,
+    alternateName: TAFM_BRAND.name,
+    url: SITE_URL,
   };
 
   return (
     <html lang="en-GB" className={workSans.variable}>
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TBTVKQVB"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-[#0B132B] text-[#F4F5F7] antialiased">
         <a
           href="#main"
@@ -59,8 +83,13 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <GoogleAnalytics />
         <SmoothScroll>
           <Header />
           <main id="main" tabIndex={-1}>

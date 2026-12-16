@@ -279,19 +279,18 @@
 /* Hero legibility scrims */
 .hero-base-scrim {
   background: radial-gradient(
-    ellipse 120% 90% at 62% 45%,
-    rgba(7, 13, 31, 0) 42%,
-    rgba(7, 13, 31, 0.56) 100%
+    ellipse 110% 85% at 68% 48%,
+    rgba(7, 13, 31, 0) 48%,
+    rgba(7, 13, 31, 0.45) 100%
   );
 }
 
 .hero-column-scrim {
   background: linear-gradient(
     96deg,
-    rgba(7, 13, 31, 0.9) 0%,
-    rgba(7, 13, 31, 0.68) 34%,
-    rgba(7, 13, 31, 0.2) 60%,
-    rgba(7, 13, 31, 0.04) 100%
+    rgba(7, 13, 31, 0.88) 0%,
+    rgba(7, 13, 31, 0.55) 30%,
+    rgba(7, 13, 31, 0) 56%
   );
 }
 

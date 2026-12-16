@@ -5,9 +5,10 @@ import { LOCATION_DETAILS } from '@/data/tafm-sectors-locations';
 import { TAFM_BRAND, UK_REGIONAL_NODES } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
-  title: 'UK Locations & Regional Operations',
+  title: 'National UK Locations & Regional Operations',
   description:
     'TAFM provides national UK facilities management coverage delivered through regional mobile engineering operations.',
+  alternates: { canonical: '/locations' },
 };
 
 export default function LocationsPage() {

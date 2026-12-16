@@ -6,9 +6,10 @@ import { SERVICE_PILLARS, VERIFIED_ACCREDITATIONS } from '@/data/tafm-data';
 import { SERVICE_DETAILS } from '@/data/tafm-services-data';
 
 export const metadata: Metadata = {
-  title: 'Our Services',
+  title: 'Facilities Management Services UK',
   description:
     'Integrated facilities management, technical hard FM, soft FM, specialist access, and outsourced operations delivered nationwide by TAFM.',
+  alternates: { canonical: '/services' },
 };
 
 export default function ServicesPage() {

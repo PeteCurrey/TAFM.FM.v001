@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { LOCATION_DETAILS } from '@/data/tafm-sectors-locations';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return Object.keys(LOCATION_DETAILS).map((slug) => ({ slug }));
@@ -16,10 +17,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const loc = LOCATION_DETAILS[slug];
   if (!loc) return { title: 'Location Not Found' };
-  return {
+  return buildPageMetadata({
     title: `Facilities Management ${loc.city}`,
     description: loc.intro,
-  };
+    path: `/locations/${slug}`,
+  });
 }
 
 export default async function LocationDetailPage({
@@ -31,8 +33,18 @@ export default async function LocationDetailPage({
   const loc = LOCATION_DETAILS[slug];
   if (!loc) notFound();
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Locations', path: '/locations' },
+    { name: loc.city, path: `/locations/${slug}` },
+  ]);
+
   return (
     <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
         <div className="tafm-container">
           <Link href="/locations" className="type-kicker text-[#FF7A00] hover:underline">

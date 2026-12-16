@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { COMPLIANCE_GUIDES } from '@/data/tafm-services-data';
+import { TAFM_BRAND } from '@/data/tafm-data';
+import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from '@/lib/seo';
 
 export function generateStaticParams() {
   return Object.keys(COMPLIANCE_GUIDES).map((slug) => ({ slug }));
@@ -16,7 +18,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = COMPLIANCE_GUIDES[slug];
   if (!guide) return { title: 'Compliance Guide Not Found' };
-  return { title: guide.title, description: guide.summary };
+  return buildPageMetadata({
+    title: guide.title,
+    description: guide.summary,
+    path: `/compliance/${slug}`,
+  });
 }
 
 export default async function ComplianceDetailPage({
@@ -28,8 +34,35 @@ export default async function ComplianceDetailPage({
   const guide = COMPLIANCE_GUIDES[slug];
   if (!guide) notFound();
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: guide.title,
+    description: guide.summary,
+    url: `${SITE_URL}/compliance/${slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: TAFM_BRAND.legalName,
+      url: SITE_URL,
+    },
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Compliance', path: '/compliance' },
+    { name: guide.title, path: `/compliance/${slug}` },
+  ]);
+
   return (
     <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
         <div className="tafm-container">
           <Link href="/compliance" className="type-kicker text-[#FF7A00] hover:underline">

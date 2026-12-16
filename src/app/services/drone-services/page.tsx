@@ -4,9 +4,10 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { DRONE_SERVICES } from '@/data/tafm-services-data';
 
 export const metadata: Metadata = {
-  title: 'Drone Services',
+  title: 'Commercial Drone Building & Roof Inspections',
   description:
     'TAFM commercial drone inspections, roof and facade surveys, thermal imaging, solar PV checks, and 3D reality capture.',
+  alternates: { canonical: '/services/drone-services' },
 };
 
 export default function DroneServicesPage() {

@@ -86,7 +86,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-20 will-change-transform"
       >
-        <div className="tafm-ambient-drift relative h-full w-full">
+        <div className="relative h-full w-full">
           <Image
             src="/images/tafm-hero-building-hd.webp"
             alt="TAFM modern dark-glass commercial headquarters with orange architectural accent at dusk"
@@ -94,7 +94,7 @@ export function HeroSection() {
             priority
             quality={95}
             sizes="100vw"
-            className="object-cover object-[65%_center]"
+            className="object-cover object-[72%_center] contrast-[1.06]"
           />
         </div>
       </div>

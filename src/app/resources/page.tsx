@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Resources Hub',
   description:
     'TAFM facilities management resources: interactive PPM and compliance tools, statutory guidance, TAFM Academy, FM glossary, and The TAFM Lobby.',
+  alternates: { canonical: '/resources' },
 };
 
 const RESOURCE_CARDS = [

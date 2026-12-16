@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'About TAFM',
   description:
     'Total Assured Facilities Management (TAFM) provides national UK facilities management through regional operations, ISO 9001 aligned quality governance, and dedicated account management.',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {

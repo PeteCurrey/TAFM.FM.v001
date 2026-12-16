@@ -4,9 +4,10 @@ import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPLIANCE_GUIDES } from '@/data/tafm-services-data';
 
 export const metadata: Metadata = {
-  title: 'Compliance Centre',
+  title: 'Facilities & Statutory Compliance Management',
   description:
     'TAFM statutory facilities management compliance guides covering Fire Risk Assessments, EICR fixed-wire testing, Emergency Lighting, Legionella ACOP L8, and Commercial Gas.',
+  alternates: { canonical: '/compliance' },
 };
 
 export default function CompliancePage() {

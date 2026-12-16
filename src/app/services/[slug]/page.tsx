@@ -7,6 +7,7 @@ import { SERVICE_DETAILS } from '@/data/tafm-services-data';
 import { SERVICE_RICH_PROFILES } from '@/data/tafm-service-profiles';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { ServiceDetailSections } from '@/components/services/ServiceDetailSections';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -20,10 +21,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICE_DETAILS[slug];
   if (!service) return { title: 'Service Not Found' };
-  return {
+  return buildPageMetadata({
     title: `${service.title} | UK Commercial FM`,
     description: `${service.intro} Delivered nationwide by TAFM (Total Assured Facilities Management).`,
-  };
+    path: `/services/${slug}`,
+    ogImage: service.image,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -53,12 +56,33 @@ export default async function ServiceDetailPage({
     description: service.intro,
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: service.title, path: `/services/${slug}` },
+  ]);
+
+  const faqJsonLd =
+    rich?.faqs && rich.faqs.length > 0
+      ? buildFaqJsonLd(rich.faqs)
+      : null;
+
   return (
     <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
         <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
