@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Calculator, ShieldCheck, GraduationCap, Compass } from 'lucide-react';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Resources Hub',
@@ -49,22 +50,16 @@ const RESOURCE_CARDS = [
 
 export default function ResourcesPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-            <p className="type-kicker text-[#FF7A00]">Resource Hub</p>
-          </div>
-          <h1 className="type-display mt-5 max-w-[16ch] text-white">
-            Practical FM guidance and planning tools.
-          </h1>
-          <p className="type-lead mt-6 max-w-[54ch] text-[#CBD2DE]">
-            Built for facilities managers, managing agents, and estate directors overseeing UK
-            commercial property.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Resource Hub"
+        title="Practical FM guidance and planning tools."
+        lead="Built for facilities managers, managing agents, and estate directors overseeing UK commercial property."
+        imageSrc="/images/efm/entirefm-engineers-office-testing-2000w.webp"
+        imageAlt="FM engineers reviewing technical compliance testing in an office"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container grid gap-6 md:grid-cols-2 lg:grid-cols-3">

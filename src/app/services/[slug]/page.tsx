@@ -8,6 +8,7 @@ import { SERVICE_RICH_PROFILES } from '@/data/tafm-service-profiles';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { ServiceDetailSections } from '@/components/services/ServiceDetailSections';
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -68,7 +69,7 @@ export default async function ServiceDetailPage({
       : null;
 
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -84,49 +85,21 @@ export default async function ServiceDetailPage({
         />
       ) : null}
 
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-[#8B96A7]">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <span>/</span>
-              <Link href="/services" className="hover:text-white">Services</Link>
-              <span>/</span>
-              <span className="text-[#FF7A00]">{service.title}</span>
-            </nav>
-
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-              <p className="type-kicker text-[#FF7A00]">{service.category}</p>
-            </div>
-            <h1 className="type-display mt-5 text-[#F4F5F7]">{service.title}</h1>
-            <p className="type-lead mt-5 max-w-[46ch] text-white">{service.headline}</p>
-            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#CBD2DE]">
-              {service.intro}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-tafm-primary">
-                Request a Proposal
-                <ArrowRight className="btn-arrow h-4 w-4" />
-              </Link>
-              <a href={TAFM_BRAND.phone.href} className="btn-tafm-outline-dark">
-                {TAFM_BRAND.phone.display}
-              </a>
-            </div>
-          </div>
-
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/10 lg:col-span-5">
-            <Image
-              src={service.image}
-              alt={service.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        variant="half"
+        kicker={service.category}
+        title={service.title}
+        lead={`${service.headline} ${service.intro}`}
+        imageSrc={service.image}
+        imageAlt={service.imageAlt}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services', href: '/services' },
+          { label: service.title },
+        ]}
+        primaryCta={{ label: 'Request a Proposal', href: '/contact' }}
+        secondaryCta={{ label: TAFM_BRAND.phone.display, href: TAFM_BRAND.phone.href }}
+      />
 
       <section className="bg-white py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">

@@ -8,6 +8,7 @@ import { SECTOR_RICH_PROFILES } from '@/data/tafm-sector-profiles';
 import { SectorDetailSections } from '@/components/sectors/SectorDetailSections';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export function generateStaticParams() {
   return Object.keys(SECTOR_DETAILS).map((slug) => ({ slug }));
@@ -60,7 +61,7 @@ export default async function SectorDetailPage({
   ]);
 
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -70,41 +71,21 @@ export default async function SectorDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Link href="/sectors" className="type-kicker text-[#FF7A00] hover:underline">
-              &larr; All Sectors
-            </Link>
-            <p className="type-kicker mt-6 text-[#8B96A7]">{sector.category}</p>
-            <h1 className="type-display mt-3 text-white">{sector.title}</h1>
-            <p className="type-lead mt-5 max-w-[48ch] text-[#CBD2DE]">{sector.headline}</p>
-            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#8B96A7]">
-              {sector.intro}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-tafm-primary">
-                Discuss Your Estate
-                <ArrowRight className="btn-arrow h-4 w-4" />
-              </Link>
-              <a href={TAFM_BRAND.phone.href} className="btn-tafm-outline-dark">
-                {TAFM_BRAND.phone.display}
-              </a>
-            </div>
-          </div>
-
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/10 lg:col-span-5">
-            <Image
-              src={profile.image}
-              alt={profile.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        variant="half"
+        kicker={sector.category}
+        title={sector.title}
+        lead={`${sector.headline} ${sector.intro}`}
+        imageSrc={profile.image}
+        imageAlt={profile.imageAlt}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Sectors', href: '/sectors' },
+          { label: sector.title },
+        ]}
+        primaryCta={{ label: 'Discuss Your Estate', href: '/contact' }}
+        secondaryCta={{ label: TAFM_BRAND.phone.display, href: TAFM_BRAND.phone.href }}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">

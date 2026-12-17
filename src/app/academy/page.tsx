@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'TAFM Academy',
@@ -38,17 +39,16 @@ const MODULES = [
 
 export default function AcademyPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <p className="type-kicker text-[#FF7A00]">Operational Learning</p>
-          <h1 className="type-display mt-4 max-w-[16ch] text-white">TAFM Academy.</h1>
-          <p className="type-lead mt-5 max-w-[52ch] text-[#CBD2DE]">
-            Clear, practical guidance on facilities management operations, statutory governance, and
-            estate mobilisation.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Operational Learning"
+        title="TAFM Academy."
+        lead="Clear, practical guidance on facilities management operations, statutory governance, and estate mobilisation."
+        imageSrc="/images/efm/entirefm-hvac-cassette-service-2000w.webp"
+        imageAlt="Engineer servicing a commercial HVAC cassette unit"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'Academy' }]}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container grid gap-6 md:grid-cols-2">

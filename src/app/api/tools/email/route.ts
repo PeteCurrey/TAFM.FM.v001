@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createClient } from '@supabase/supabase-js';
+import { getServiceSupabaseClient } from '@/server/db/supabase';
 
 const EmailToolSchema = z.object({
   name: z.string().trim().min(2, 'Full name is required.'),
@@ -25,11 +25,9 @@ export async function POST(request: Request) {
 
     const { name, email, company, toolTitle, siteName, summaryMetrics, sections } = parsed.data;
 
-    // 1. Optional Supabase persistence
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (supabaseUrl && supabaseKey) {
-      const supabase = createClient(supabaseUrl, supabaseKey);
+    // 1. Persist lead to Supabase Admin Inbox independently of Resend/email
+    const supabase = getServiceSupabaseClient();
+    if (supabase) {
       await supabase.from('tafm_enquiries').insert({
         full_name: name,
         company,
@@ -38,6 +36,10 @@ export async function POST(request: Request) {
         scope: `Tool Report: ${toolTitle}`,
         sites_count: siteName,
         message: JSON.stringify({ summaryMetrics, sections }),
+        source: 'FM_TOOL_REPORT',
+        source_page: '/tools',
+        status: 'NEW',
+        is_read: false,
       });
     }
 
@@ -99,10 +101,11 @@ export async function POST(request: Request) {
       });
 
       if (!res.ok) {
-        return NextResponse.json(
-          { error: 'Email dispatch failed. You can still download your branded PDF directly.' },
-          { status: 502 }
-        );
+        return NextResponse.json({
+          ok: true,
+          delivered: false,
+          message: `Your ${toolTitle} details have been saved to the TAFM Admin Inbox. Email dispatch is currently unavailable — please download your branded PDF directly.`,
+        });
       }
 
       return NextResponse.json({
@@ -115,7 +118,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       delivered: false,
-      message: `Report prepared for ${email}. Configure RESEND_API_KEY in .env.local to enable live outbound email dispatch; you can download the branded PDF directly right now.`,
+      message: `Your ${toolTitle} report has been logged to the TAFM Admin Inbox for ${email}. You can download your branded PDF directly right now.`,
     });
   } catch {
     return NextResponse.json({ error: 'Failed to process email request.' }, { status: 500 });

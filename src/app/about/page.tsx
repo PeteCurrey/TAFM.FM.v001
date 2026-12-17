@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { TAFM_BRAND, UK_REGIONAL_NODES } from '@/data/tafm-data';
-import { TafmFleetVan } from '@/components/brand/TafmFleetVan';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'About TAFM',
@@ -13,26 +13,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-              <p className="type-kicker text-[#8B96A7]">About TAFM</p>
-            </div>
-            <h1 className="type-display mt-5 text-[#F4F5F7]">
-              Total Assured Facilities Management.
-            </h1>
-            <p className="type-lead mt-6 max-w-[52ch] text-[#CBD2DE]">
-              {TAFM_BRAND.description}
-            </p>
-          </div>
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/10 lg:col-span-5">
-            <TafmFleetVan sizes="(max-width: 1024px) 100vw, 40vw" />
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="About TAFM"
+        title="Total Assured Facilities Management."
+        lead={TAFM_BRAND.description}
+        imageSrc="/images/efm/entirefm-headquarters-exterior-2000w.webp"
+        imageAlt="TAFM commercial headquarters exterior"
+        primaryCta={{ label: 'Our Approach', href: '/approach' }}
+        secondaryCta={{ label: 'Request Proposal', href: '/contact' }}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">

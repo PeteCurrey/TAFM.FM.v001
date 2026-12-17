@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'The TAFM Lobby',
@@ -35,17 +36,16 @@ const BRIEFINGS = [
 
 export default function LobbyPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <p className="type-kicker text-[#FF7A00]">Briefings &amp; Insights</p>
-          <h1 className="type-display mt-4 max-w-[16ch] text-white">The TAFM Lobby.</h1>
-          <p className="type-lead mt-5 max-w-[52ch] text-[#CBD2DE]">
-            Operational briefings on compliance governance, planned engineering, and multi-site
-            estate management across the UK.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Briefings & Insights"
+        title="The TAFM Lobby."
+        lead="Operational briefings on compliance governance, planned engineering, and multi-site estate management across the UK."
+        imageSrc="/images/efm/entirefm-reception-2000w.webp"
+        imageAlt="Corporate building reception lobby"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'Lobby' }]}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container grid gap-6 md:grid-cols-3">

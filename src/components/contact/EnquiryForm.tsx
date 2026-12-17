@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { trackGaEvent } from '@/components/analytics/GoogleAnalytics';
 
@@ -25,6 +26,7 @@ const INITIAL_STATE: FormState = {
 };
 
 export function EnquiryForm() {
+  const pathname = usePathname();
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState<string>('');
@@ -38,7 +40,11 @@ export function EnquiryForm() {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          source: pathname?.includes('log-a-job') ? 'LOG_A_JOB' : 'CONTACT_FORM',
+          sourcePage: pathname || '/contact',
+        }),
       });
       const data = await res.json();
       if (!res.ok) {

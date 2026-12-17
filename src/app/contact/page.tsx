@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { EnquiryForm } from '@/components/contact/EnquiryForm';
+import { PageHero } from '@/components/layout/PageHero';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
@@ -12,20 +13,29 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="py-20 sm:py-28">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Contact TAFM"
+        title="Request a facilities management review."
+        lead="Every proposal starts with an asset survey rather than guesswork. Speak with our team about single-site or multi-region portfolio maintenance."
+        imageSrc="/images/efm/entirefm-totem-headquarters-2000w.webp"
+        imageAlt="Commercial headquarters exterior"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+      />
+      <section className="py-16 sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-              <p className="type-kicker text-[#8B96A7]">Contact TAFM</p>
+              <p className="type-kicker text-[#8B96A7]">Direct Channels</p>
             </div>
-            <h1 className="type-display mt-5 text-[#F4F5F7]">
-              Request a facilities management review.
-            </h1>
-            <p className="type-lead mt-6 max-w-[44ch] text-[#CBD2DE]">
-              Every proposal starts with an asset survey rather than guesswork. Speak with our team
-              about single-site or multi-region portfolio maintenance.
+            <h2 className="type-heading mt-5 text-[#F4F5F7]">
+              Speak with our operations team.
+            </h2>
+            <p className="type-body mt-4 max-w-[44ch] text-[#CBD2DE]">
+              Share your property details and current compliance requirements. We respond to all
+              portfolio enquiries within one business day.
             </p>
 
             <ul className="mt-10 space-y-5 border-t border-white/10 pt-8 text-sm text-[#CBD2DE]">

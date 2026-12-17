@@ -7,6 +7,7 @@ import { DRONE_RICH_PROFILES } from '@/data/tafm-service-profiles';
 import { ServiceDetailSections } from '@/components/services/ServiceDetailSections';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export function generateStaticParams() {
   return Object.keys(DRONE_SERVICES).map((slug) => ({ slug }));
@@ -57,7 +58,7 @@ export default async function DroneServiceDetailPage({
   ]);
 
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -67,16 +68,20 @@ export default async function DroneServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <Link href="/services/drone-services" className="type-kicker text-[#FF7A00] hover:underline">
-            &larr; All Drone Services
-          </Link>
-          <h1 className="type-display mt-5 max-w-[16ch] text-white">{item.title}</h1>
-          <p className="type-lead mt-5 max-w-[48ch] text-[#CBD2DE]">{item.headline}</p>
-          <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#8B96A7]">{item.intro}</p>
-        </div>
-      </section>
+      <PageHero
+        variant="half"
+        kicker="Drone Inspection Scope"
+        title={item.title}
+        lead={`${item.headline} ${item.intro}`}
+        imageSrc="/images/efm/drone/facilities.png"
+        imageAlt={`${item.title} aerial building inspection`}
+        breadcrumbs={[
+          { label: 'Services', href: '/services' },
+          { label: 'Drone Services', href: '/services/drone-services' },
+          { label: item.title },
+        ]}
+        primaryCta={{ label: 'Schedule a Drone Survey', href: '/contact' }}
+      />
 
       <section className="bg-white py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container max-w-4xl">

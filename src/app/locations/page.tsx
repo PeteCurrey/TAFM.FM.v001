@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { LOCATION_DETAILS } from '@/data/tafm-sectors-locations';
 import { TAFM_BRAND, UK_REGIONAL_NODES } from '@/data/tafm-data';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'National UK Locations & Regional Operations',
@@ -15,22 +16,17 @@ export default function LocationsPage() {
   const cities = Object.values(LOCATION_DETAILS);
 
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-            <p className="type-kicker text-[#FF7A00]">National Coverage</p>
-          </div>
-          <h1 className="type-display mt-5 max-w-[16ch] text-white">
-            National coverage, delivered through regional operations.
-          </h1>
-          <p className="type-lead mt-6 max-w-[54ch] text-[#CBD2DE]">
-            {TAFM_BRAND.coverageNote} Mobile engineering teams operate across UK regions with
-            priority-banded response times agreed per site.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="National Coverage"
+        title="National coverage, delivered through regional operations."
+        lead={`${TAFM_BRAND.coverageNote} Mobile engineering teams operate across UK regions with priority-banded response times agreed per site.`}
+        imageSrc="/images/efm/entirefm-london-millennium-bridge-hero.jpg"
+        imageAlt="London commercial skyline and UK regional facilities operations"
+        primaryCta={{ label: 'Request Regional Proposal', href: '/contact' }}
+        secondaryCta={{ label: 'Client Portal', href: '/login' }}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container">

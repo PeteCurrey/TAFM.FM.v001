@@ -5,6 +5,15 @@ import { ArrowRight, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { COMPLIANCE_GUIDES } from '@/data/tafm-services-data';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
+
+const COMPLIANCE_IMAGES: Record<string, string> = {
+  'fixed-wire-testing-eicr': '/images/efm/entirefm-distribution-board-testing-2000w.webp',
+  'emergency-lighting-testing': '/images/efm/entirefm-switchgear-inspection-2000w.webp',
+  'fire-risk-assessment': '/images/efm/entirefm-corporate-corridor-2000w.webp',
+  'legionella-acop-l8': '/images/efm/entirefm-plumbing-booster-set-2000w.webp',
+  'commercial-gas-safety': '/images/efm/entirefm-hvac-plantroom-pumps-2000w.webp',
+};
 
 export function generateStaticParams() {
   return Object.keys(COMPLIANCE_GUIDES).map((slug) => ({ slug }));
@@ -53,8 +62,11 @@ export default async function ComplianceDetailPage({
     { name: guide.title, path: `/compliance/${slug}` },
   ]);
 
+  const heroImg =
+    COMPLIANCE_IMAGES[guide.slug] || '/images/efm/entirefm-distribution-board-testing-2000w.webp';
+
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -63,18 +75,20 @@ export default async function ComplianceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <Link href="/compliance" className="type-kicker text-[#FF7A00] hover:underline">
-            &larr; TAFM Compliance Centre
-          </Link>
-          <h1 className="type-display mt-5 max-w-[16ch] text-white">{guide.title}</h1>
-          <p className="mt-4 text-sm uppercase tracking-[0.14em] text-[#8B96A7]">
-            {guide.regulation} · {guide.frequency}
-          </p>
-          <p className="type-lead mt-5 max-w-[54ch] text-[#CBD2DE]">{guide.summary}</p>
-        </div>
-      </section>
+      <PageHero
+        variant="half"
+        kicker={`${guide.regulation} · ${guide.frequency}`}
+        title={guide.title}
+        lead={guide.summary}
+        imageSrc={heroImg}
+        imageAlt={`${guide.title} statutory compliance engineering`}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Compliance Centre', href: '/compliance' },
+          { label: guide.title },
+        ]}
+        primaryCta={{ label: 'Compliance Checker', href: '/tools/compliance-checker' }}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-10 lg:grid-cols-2">

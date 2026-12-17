@@ -140,6 +140,7 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-[#FF7A00]">About TAFM</Link></li>
               <li><Link href="/approach" className="hover:text-[#FF7A00]">Our Approach</Link></li>
               <li><Link href="/suppliers" className="hover:text-[#FF7A00]">Partner Network</Link></li>
+              <li><Link href="/login" className="hover:text-[#FF7A00]">Portal Sign In</Link></li>
               <li><Link href="/client-portal" className="hover:text-[#FF7A00]">Client Portal</Link></li>
               <li><Link href="/log-a-job" className="hover:text-[#FF7A00]">Log a Job</Link></li>
               <li><Link href="/careers" className="hover:text-[#FF7A00]">Careers</Link></li>

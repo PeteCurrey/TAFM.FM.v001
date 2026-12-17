@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { COMPLIANCE_GUIDES } from '@/data/tafm-services-data';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Facilities & Statutory Compliance Management',
@@ -14,22 +15,17 @@ export default function CompliancePage() {
   const guides = Object.values(COMPLIANCE_GUIDES);
 
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-            <p className="type-kicker text-[#FF7A00]">Statutory Governance</p>
-          </div>
-          <h1 className="type-display mt-5 max-w-[16ch] text-[#F4F5F7]">
-            TAFM Compliance Centre.
-          </h1>
-          <p className="type-lead mt-6 max-w-[54ch] text-[#CBD2DE]">
-            Statutory testing, certification, and inspection records held in one calendar inside the
-            TAFM CAFM Portal rather than split across multiple contractors.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="Statutory Governance"
+        title="TAFM Compliance Centre."
+        lead="Statutory testing, certification, and inspection records held in one calendar inside the TAFM CAFM Portal rather than split across multiple contractors."
+        imageSrc="/images/efm/entirefm-distribution-board-testing-2000w.webp"
+        imageAlt="NICEIC electrical engineer carrying out three-phase EICR compliance testing"
+        primaryCta={{ label: 'Compliance Checker Tool', href: '/tools/compliance-checker' }}
+        secondaryCta={{ label: 'Request Compliance Audit', href: '/contact' }}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container grid gap-6 md:grid-cols-2 lg:grid-cols-3">

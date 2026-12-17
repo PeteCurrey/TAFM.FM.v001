@@ -60,6 +60,13 @@ export function Header() {
             </button>
 
             <Link
+              href="/login"
+              className="touch-target hidden h-10 items-center gap-2 rounded-[2px] border border-white/20 bg-white/5 px-4 text-xs uppercase tracking-[0.14em] text-[#CBD2DE] transition-colors hover:border-[#FF7A00] hover:text-white sm:inline-flex"
+            >
+              Portal Sign In
+            </Link>
+
+            <Link
               href="/contact"
               className="touch-target inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#FF7A00]/70 bg-[#FF7A00]/10 px-4 text-[13px] tracking-[0.04em] text-white transition-all duration-200 hover:bg-[#FF7A00] hover:text-[#0B132B]"
             >

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
+import { PageHero } from '@/components/layout/PageHero';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
@@ -20,19 +21,16 @@ const DISCIPLINES = [
 
 export default function CareersPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <p className="type-kicker text-[#FF7A00]">Careers at TAFM</p>
-          <h1 className="type-display mt-4 max-w-[16ch] text-white">
-            Build your career with TAFM.
-          </h1>
-          <p className="type-lead mt-5 max-w-[52ch] text-[#CBD2DE]">
-            We work with qualified engineers, operations coordinators, and account leaders who take
-            pride in high technical standards and reliable client delivery.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Careers at TAFM"
+        title="Build your career with TAFM."
+        lead="We work with qualified engineers, operations coordinators, and account leaders who take pride in high technical standards and reliable client delivery."
+        imageSrc="/images/efm/entirefm-site-arrival-2000w.webp"
+        imageAlt="FM engineer arriving on site at a commercial property"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">

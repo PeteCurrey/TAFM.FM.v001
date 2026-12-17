@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createClient } from '@supabase/supabase-js';
+import { getServiceSupabaseClient } from '@/server/db/supabase';
 
 const enquirySchema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name.'),
@@ -10,6 +10,8 @@ const enquirySchema = z.object({
   scope: z.string().trim().min(2),
   sitesCount: z.string().trim().min(1),
   message: z.string().trim().min(10, 'Please provide a brief overview of your estate.'),
+  source: z.enum(['CONTACT_FORM', 'LOG_A_JOB', 'FM_TOOL_REPORT', 'WEBSITE']).optional(),
+  sourcePage: z.string().max(120).optional(),
 });
 
 export async function POST(request: Request) {
@@ -22,11 +24,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabase = getServiceSupabaseClient();
 
-    if (supabaseUrl && supabaseServiceKey) {
-      const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    if (supabase) {
+      const inferredSource =
+        parsed.data.source ??
+        (parsed.data.sourcePage?.includes('log-a-job') ? 'LOG_A_JOB' : 'CONTACT_FORM');
+
       const { error } = await supabase.from('tafm_enquiries').insert({
         full_name: parsed.data.fullName,
         company: parsed.data.company,
@@ -35,6 +39,10 @@ export async function POST(request: Request) {
         scope: parsed.data.scope,
         sites_count: parsed.data.sitesCount,
         message: parsed.data.message,
+        source: inferredSource,
+        source_page: parsed.data.sourcePage || '/contact',
+        status: 'NEW',
+        is_read: false,
       });
 
       if (error) {
@@ -47,7 +55,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         message:
-          'Your proposal request has been saved and routed to the TAFM operations team.',
+          'Your request has been saved to the TAFM Admin Inbox and routed to our operations team.',
       });
     }
 

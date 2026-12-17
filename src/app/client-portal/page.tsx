@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { TAFM_BRAND } from '@/data/tafm-data';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Client Portal (TAFM CAFM)',
@@ -20,19 +21,17 @@ const PORTAL_CAPABILITIES = [
 
 export default function ClientPortalPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <p className="type-kicker text-[#FF7A00]">Technology &amp; Transparency</p>
-          <h1 className="type-display mt-4 max-w-[16ch] text-white">
-            TAFM CAFM Client Portal.
-          </h1>
-          <p className="type-lead mt-5 max-w-[52ch] text-[#CBD2DE]">
-            Every job sheet, compliance certificate, and asset record held in one place, accessible
-            to your facilities team whenever an audit or landlord review arrives.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="Technology & Transparency"
+        title="TAFM CAFM Client Portal."
+        lead="Every job sheet, compliance certificate, and asset record held in one place, accessible to your facilities team whenever an audit or landlord review arrives."
+        imageSrc="/images/efm/entirefm-client-review-2000w.webp"
+        imageAlt="Facilities director reviewing estate performance in the TAFM Client Portal"
+        primaryCta={{ label: 'Sign In to Portal', href: '/login' }}
+        secondaryCta={{ label: 'Request Onboarding', href: '/contact' }}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">
@@ -60,12 +59,12 @@ export default function ClientPortalPage() {
               {TAFM_BRAND.emails.helpdesk} for client credentials and multi-site permissions.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-tafm-primary">
-                Request Portal Onboarding
+              <Link href="/login" className="btn-tafm-primary">
+                Sign In to Portal
                 <ArrowRight className="btn-arrow h-4 w-4" />
               </Link>
-              <Link href="/log-a-job" className="btn-tafm-outline-dark">
-                Log a Job
+              <Link href="/contact" className="btn-tafm-outline-dark">
+                Request Onboarding
               </Link>
             </div>
           </div>

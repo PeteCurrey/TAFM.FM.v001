@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { VERIFIED_ACCREDITATIONS } from '@/data/tafm-data';
-import { TafmFleetVan } from '@/components/brand/TafmFleetVan';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Suppliers & Partner Network',
@@ -13,29 +13,18 @@ export const metadata: Metadata = {
 
 export default function SuppliersPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="type-kicker text-[#FF7A00]">Supply Chain &amp; Partners</p>
-            <h1 className="type-display mt-4 text-white">TAFM Partner Network.</h1>
-            <p className="type-lead mt-5 max-w-[50ch] text-[#CBD2DE]">
-              We work alongside pre-qualified specialist trade contractors and OEMs across the UK,
-              governed by clear technical standards and transparent job allocation.
-            </p>
-            <div className="mt-8">
-              <Link href="/contact" className="btn-tafm-primary">
-                Apply to Join Our Supply Chain
-                <ArrowRight className="btn-arrow h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/10 lg:col-span-5">
-            <TafmFleetVan sizes="(max-width: 1024px) 100vw, 40vw" />
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="Supply Chain & Partners"
+        title="TAFM Partner Network."
+        lead="We work alongside pre-qualified specialist trade contractors and OEMs across the UK, governed by clear technical standards and transparent job allocation."
+        imageSrc="/images/efm/supplier-events-hero.jpg"
+        imageAlt="TAFM supply chain and accredited partner engineering briefing"
+        objectPosition="center 30%"
+        primaryCta={{ label: 'Apply to Join Our Supply Chain', href: '/contact' }}
+        secondaryCta={{ label: 'Supplier Portal Sign In', href: '/login' }}
+      />
 
       <section className="bg-[#0B132B] py-20 sm:py-24">
         <div className="tafm-container">

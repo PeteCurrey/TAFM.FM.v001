@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'FM Glossary',
@@ -24,17 +25,16 @@ const TERMS = [
 
 export default function GlossaryPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <p className="type-kicker text-[#FF7A00]">Terminology</p>
-          <h1 className="type-display mt-4 max-w-[16ch] text-white">FM Glossary.</h1>
-          <p className="type-lead mt-5 max-w-[52ch] text-[#CBD2DE]">
-            Plain-English definitions for the technical, statutory, and commercial terms used across
-            UK facilities management.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Terminology"
+        title="FM Glossary."
+        lead="Plain-English definitions for the technical, statutory, and commercial terms used across UK facilities management."
+        imageSrc="/images/efm/entirefm-corporate-corridor-2000w.webp"
+        imageAlt="Modern commercial office corridor"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources' }, { label: 'Glossary' }]}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container grid gap-4 md:grid-cols-2 lg:grid-cols-3">

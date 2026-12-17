@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { workSans } from './fonts';
 import './globals.css';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
-import { Header } from '@/components/layout/Header';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 import { Footer } from '@/components/layout/Footer';
 import { TAFM_BRAND } from '@/data/tafm-data';
 import { SITE_URL } from '@/lib/seo';
@@ -98,11 +98,9 @@ export default function RootLayout({
         />
         <GoogleAnalytics />
         <SmoothScroll>
-          <Header />
-          <main id="main" tabIndex={-1}>
+          <SiteChrome footer={<Footer />}>
             {children}
-          </main>
-          <Footer />
+          </SiteChrome>
         </SmoothScroll>
       </body>
     </html>

@@ -4,6 +4,17 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { LOCATION_DETAILS } from '@/data/tafm-sectors-locations';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
+
+const LOCATION_IMAGES: Record<string, string> = {
+  london: '/images/efm/locations/london-hero.webp',
+  manchester: '/images/efm/locations/manchester-hero.webp',
+  birmingham: '/images/efm/locations/birmingham-hero.webp',
+  sheffield: '/images/efm/locations/sheffield-hero.webp',
+  liverpool: '/images/efm/locations/liverpool-hero.webp',
+  nottingham: '/images/efm/locations/nottingham-hero.webp',
+  derby: '/images/efm/locations/derby-hero.webp',
+};
 
 export function generateStaticParams() {
   return Object.keys(LOCATION_DETAILS).map((slug) => ({ slug }));
@@ -39,25 +50,29 @@ export default async function LocationDetailPage({
     { name: loc.city, path: `/locations/${slug}` },
   ]);
 
+  const heroImg =
+    LOCATION_IMAGES[loc.slug] || '/images/efm/entirefm-london-millennium-bridge-hero.jpg';
+
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <Link href="/locations" className="type-kicker text-[#FF7A00] hover:underline">
-            &larr; All UK Locations
-          </Link>
-          <p className="type-kicker mt-6 text-[#8B96A7]">{loc.region}</p>
-          <h1 className="type-display mt-3 max-w-[16ch] text-white">
-            Facilities Management in {loc.city}.
-          </h1>
-          <p className="type-lead mt-5 max-w-[48ch] text-[#CBD2DE]">{loc.headline}</p>
-          <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#8B96A7]">{loc.intro}</p>
-        </div>
-      </section>
+      <PageHero
+        variant="half"
+        kicker={loc.region}
+        title={`Facilities Management in ${loc.city}.`}
+        lead={`${loc.headline} ${loc.intro}`}
+        imageSrc={heroImg}
+        imageAlt={`${loc.city} commercial estate managed by TAFM`}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'UK Locations', href: '/locations' },
+          { label: loc.city },
+        ]}
+        primaryCta={{ label: `Discuss ${loc.city} Estates`, href: '/contact' }}
+      />
 
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">
         <div className="tafm-container max-w-4xl">

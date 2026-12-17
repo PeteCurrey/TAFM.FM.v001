@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { APPROACH_PILLARS } from '@/data/tafm-data';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Our Approach',
@@ -36,34 +37,17 @@ const MOBILISATION_STEPS = [
 
 export default function ApproachPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-              <p className="type-kicker text-[#8B96A7]">Our Approach</p>
-            </div>
-            <h1 className="type-display mt-5 text-[#F4F5F7]">
-              A smarter approach to facilities management.
-            </h1>
-            <p className="type-lead mt-6 max-w-[50ch] text-[#CBD2DE]">
-              Fragmented supply creates compliance gaps between providers who each assume someone
-              else holds the certificate. TAFM brings engineering, compliance, and accountability
-              into one structured programme.
-            </p>
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/10 lg:col-span-5">
-            <Image
-              src="/images/tafm-atrium-corridor.jpg"
-              alt="Modern commercial atrium managed by TAFM"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="Our Approach"
+        title="A smarter approach to facilities management."
+        lead="Fragmented supply creates compliance gaps between providers who each assume someone else holds the certificate. TAFM brings engineering, compliance, and accountability into one structured programme."
+        imageSrc="/images/efm/entirefm-switchroom-survey-2000w.webp"
+        imageAlt="TAFM engineers conducting a physical switchroom asset survey"
+        primaryCta={{ label: 'Explore Services', href: '/services' }}
+        secondaryCta={{ label: 'Client Portal', href: '/login' }}
+      />
 
       {/* 3 Pillars */}
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-24">

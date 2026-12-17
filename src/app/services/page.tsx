@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { SERVICE_PILLARS, VERIFIED_ACCREDITATIONS } from '@/data/tafm-data';
 import { SERVICE_DETAILS } from '@/data/tafm-services-data';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Facilities Management Services UK',
@@ -14,23 +15,17 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      {/* Page Hero */}
-      <section className="border-b border-white/10 bg-[#070D1F] py-20 sm:py-28">
-        <div className="tafm-container">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-            <p className="type-kicker text-[#8B96A7]">Our Services</p>
-          </div>
-          <h1 className="type-display mt-5 max-w-[16ch] text-[#F4F5F7]">
-            Everything a building needs, under one contract.
-          </h1>
-          <p className="type-lead mt-6 max-w-[54ch] text-[#CBD2DE]">
-            Hard and soft building services coordinated by TAFM, so planned maintenance, statutory
-            testing, and reactive response never compete for the same access window.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="full"
+        kicker="Our Services"
+        title="Everything a building needs, under one contract."
+        lead="Hard and soft building services coordinated by TAFM, so planned maintenance, statutory testing, and reactive response never compete for the same access window."
+        imageSrc="/images/efm/entirefm-hvac-rooftop-condensers-1920w.webp"
+        imageAlt="Commercial rooftop HVAC condenser plant maintained by TAFM engineers"
+        primaryCta={{ label: 'Request a Proposal', href: '/contact' }}
+        secondaryCta={{ label: 'Log a Job', href: '/log-a-job' }}
+      />
 
       {/* 5 Core Pillars */}
       <section className="bg-[#F5F4F0] py-20 text-[#0B132B] sm:py-28">

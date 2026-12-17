@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Phone, Mail } from 'lucide-react';
 import { EnquiryForm } from '@/components/contact/EnquiryForm';
+import { PageHero } from '@/components/layout/PageHero';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
@@ -12,18 +13,27 @@ export const metadata: Metadata = {
 
 export default function LogAJobPage() {
   return (
-    <div className="bg-[#0B132B] pt-[var(--header-h)] text-[#F4F5F7]">
-      <section className="py-20 sm:py-28">
+    <div className="bg-[#0B132B] text-[#F4F5F7]">
+      <PageHero
+        variant="half"
+        kicker="Operations Helpdesk"
+        title="Log a Job."
+        lead="Report an engineering fault, building fabric issue, or reactive attendance request directly to the TAFM operations desk."
+        imageSrc="/images/efm/entirefm-plumbing-callout-arrival-2000w.webp"
+        imageAlt="Engineer arriving for a reactive maintenance callout"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Log a Job' }]}
+      />
+      <section className="py-16 sm:py-24">
         <div className="tafm-container grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-[2px] w-7 bg-[#FF7A00]" />
-              <p className="type-kicker text-[#FF7A00]">Operations Helpdesk</p>
+              <p className="type-kicker text-[#FF7A00]">24/7 Reactive Triage</p>
             </div>
-            <h1 className="type-display mt-5 text-white">Log a Job.</h1>
-            <p className="type-lead mt-5 max-w-[44ch] text-[#CBD2DE]">
-              Report an engineering fault, building fabric issue, or reactive attendance request
-              directly to the TAFM operations desk.
+            <h2 className="type-heading mt-5 text-white">Submit a maintenance request.</h2>
+            <p className="type-body mt-4 max-w-[44ch] text-[#CBD2DE]">
+              Provide site details, priority level, and a clear description of the fault so our
+              helpdesk can dispatch the right trade.
             </p>
 
             <div className="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm">

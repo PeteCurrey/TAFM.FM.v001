@@ -6,3 +6,4 @@ out
 .DS_Store
 review/
 raw/
+tsconfig.tsbuildinfo
