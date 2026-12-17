@@ -144,7 +144,7 @@ export function Footer() {
               <li><Link href="/client-portal" className="hover:text-[#FF7A00]">Client Portal</Link></li>
               <li><Link href="/log-a-job" className="hover:text-[#FF7A00]">Log a Job</Link></li>
               <li><Link href="/careers" className="hover:text-[#FF7A00]">Careers</Link></li>
-              <li><Link href="/privacy" className="hover:text-[#FF7A00]">Privacy &amp; Terms</Link></li>
+              <li><Link href="/legal" className="hover:text-[#FF7A00]">Legal &amp; Governance</Link></li>
             </ul>
           </div>
         </div>
@@ -153,7 +153,13 @@ export function Footer() {
           <p>
             &copy; {year} {TAFM_BRAND.legalName} ({TAFM_BRAND.name}). All rights reserved.
           </p>
-          <p>Facilities managed. Standards delivered.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/legal/privacy" className="hover:text-[#FF7A00]">Privacy</Link>
+            <Link href="/legal/cookies" className="hover:text-[#FF7A00]">Cookies</Link>
+            <Link href="/legal/terms-of-business" className="hover:text-[#FF7A00]">Terms</Link>
+            <Link href="/legal/modern-slavery" className="hover:text-[#FF7A00]">Modern Slavery</Link>
+            <Link href="/legal" className="hover:text-[#FF7A00]">All Policies</Link>
+          </div>
         </div>
       </div>
     </footer>

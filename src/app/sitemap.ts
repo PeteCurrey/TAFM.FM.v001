@@ -8,6 +8,7 @@ import {
   LOCATION_DETAILS,
   SECTOR_DETAILS,
 } from '@/data/tafm-sectors-locations';
+import { LEGAL_POLICIES } from '@/lib/legal/legal-content-registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://tafm.co.uk';
@@ -41,6 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/privacy',
     '/terms',
+    '/legal',
+    '/legal/cookies',
+    '/legal/complaints',
+    '/legal/data-rights',
   ];
 
   const dynamicRoutes = [
@@ -49,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(COMPLIANCE_GUIDES).map((s) => `/compliance/${s}`),
     ...Object.keys(SECTOR_DETAILS).map((s) => `/sectors/${s}`),
     ...Object.keys(LOCATION_DETAILS).map((s) => `/locations/${s}`),
+    ...Object.keys(LEGAL_POLICIES).map((s) => `/legal/${s}`),
   ];
 
   return [...staticRoutes, ...dynamicRoutes].map((route) => ({

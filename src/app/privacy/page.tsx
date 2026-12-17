@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
@@ -21,7 +22,23 @@ export default function PrivacyPage() {
           </p>
           <p>
             We do not sell or share enquiry data with third-party marketing brokers. For data
-            access or deletion requests, contact {TAFM_BRAND.emails.enquiries}.
+            access or deletion requests, contact {TAFM_BRAND.emails.enquiries} or submit a request
+            via our{' '}
+            <Link href="/legal/data-rights" className="text-[#FF7A00] underline">
+              Data Subject Rights Centre
+            </Link>
+            .
+          </p>
+          <p>
+            Read the full{' '}
+            <Link href="/legal/privacy" className="text-[#FF7A00] underline">
+              TAFM UK GDPR Privacy Notice
+            </Link>{' '}
+            or browse all 24 policies in the{' '}
+            <Link href="/legal" className="text-[#FF7A00] underline">
+              TAFM Legal, Data &amp; Governance Centre
+            </Link>
+            .
           </p>
         </div>
       </section>

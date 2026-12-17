@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { TAFM_BRAND } from '@/data/tafm-data';
 
 export const metadata: Metadata = {
@@ -19,6 +20,21 @@ export default function TermsPage() {
             for general commercial guidance. All facilities management contracts, response SLAs, and
             statutory maintenance schedules are governed by written site agreements following an
             asset survey.
+          </p>
+          <p>
+            Review our{' '}
+            <Link href="/legal/terms-of-use" className="text-[#FF7A00] underline">
+              Website Terms of Use
+            </Link>
+            ,{' '}
+            <Link href="/legal/terms-of-business" className="text-[#FF7A00] underline">
+              Standard Terms of Business
+            </Link>
+            , or visit the{' '}
+            <Link href="/legal" className="text-[#FF7A00] underline">
+              TAFM Legal, Data &amp; Governance Centre
+            </Link>
+            .
           </p>
         </div>
       </section>
